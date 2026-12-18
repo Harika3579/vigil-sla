@@ -1,5 +1,5 @@
 # Vigil — Incident Response & SLA Management
-
+![CI](https://github.com/Harika3579/vigil-sla/actions/workflows/ci.yml/badge.svg)
 A MERN-stack incident management platform designed to help engineering and operations teams manage incidents, enforce structured response workflows, monitor Service Level Agreements (SLAs), and maintain an incident activity history.
 
 Vigil combines **state-machine-based incident management, severity-based SLA calculation, request validation, and embedded audit timelines** in a centralized dashboard.
@@ -126,7 +126,7 @@ Timeline entries include relevant information such as the actor, message, timest
 
 Vigil uses a feature-based React frontend and a layered Express backend.
 
-![Vigil Application Architecture](Application_Architecture.png)
+![Vigil Application Architecture](application_architecture.png)
 ![Dashboard](dashboard.png)
 
 **Architecture overview:**
