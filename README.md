@@ -124,45 +124,51 @@ Timeline entries include relevant information such as the actor, message, timest
 
 ## 4. Application Architecture
 
-Vigil follows a modular frontend and layered backend architecture.
+Vigil follows a modular frontend architecture and a layered backend design.
 
-```text
-                 USER
-                   |
-                   v
-          React.js Frontend
-              (Vite)
-                   |
-                   v
-          HTTP Client Layer
-                   |
-                   v
-           Express.js API
-                   |
-          +--------+---------+
-          |        |         |
-          v        v         v
-      Routes   Middleware  Controllers
-          |        |         |
-          |        v         |
-          |   Zod Validation |
-          |                  v
-          +----------> Incident Service
-                            |
-                  +---------+---------+
-                  |                   |
-                  v                   v
-             SLA Logic          State Machine
-                  |                   |
-                  +---------+---------+
-                            |
-                            v
-                     Mongoose Model
-                            |
-                            v
-                       MongoDB
+```mermaid
+flowchart TB
+    U(["👤 User"])
+
+    subgraph FRONTEND["Frontend — React + Vite"]
+        UI["Incident Dashboard"]
+        COMP["Incident Components<br/>Create · Filter · Table · Details"]
+        HTTP["HTTP Client"]
+        UI --> COMP --> HTTP
+    end
+
+    subgraph BACKEND["Backend — Node.js + Express"]
+        API["REST API Routes"]
+        VAL["Request Validation<br/>Zod"]
+        CTRL["Incident Controllers"]
+        SERVICE["Incident Service"]
+        LOGIC["SLA Calculation<br/>State Machine"]
+        MODEL["Mongoose Model"]
+        ERR["Centralized Error Handling"]
+
+        API --> VAL --> CTRL --> SERVICE
+        SERVICE --> LOGIC --> MODEL
+        ERR -.-> API
+    end
+
+    DB[("MongoDB Atlas<br/>Incident Documents<br/>Embedded Timeline")]
+
+    U --> UI
+    HTTP <-->|"HTTP / JSON"| API
+    MODEL <-->|"Database Operations"| DB
+
+    style FRONTEND fill:#e8f1ff,stroke:#3973c6,color:#172b4d
+    style BACKEND fill:#eaf7ef,stroke:#32965b,color:#17472b
+</mermaid>
 ```
 
+### Architecture Highlights
+
+- **Frontend:** Feature-based React components and centralized API communication.
+- **Backend:** Separated routes, controllers, services, validators, and middleware.
+- **Business Logic:** SLA calculations and state-machine-enforced incident transitions.
+- **Database:** MongoDB documents with embedded incident timelines.
+- **Error Handling:** Centralized validation and error responses.
 ### Backend Responsibilities
 
 The backend separates responsibilities into dedicated modules:
