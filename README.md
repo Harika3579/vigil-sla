@@ -152,7 +152,7 @@ Vigil uses a feature-based React frontend and a layered Express backend.
 
 ### Architecture Diagram
 
-![Vigil Application Architecture](assets/application_architecture.png)
+![Vigil Application Architecture](assets/architecture.png)
 
 ### Architecture Overview
 
@@ -572,7 +572,7 @@ This section provides a visual walkthrough of the Vigil dashboard and its incide
 
 The demo video demonstrates incident creation, severity-based SLA tracking, incident status transitions, activity timelines, and filtering.
 
-[▶ Watch the Vigil Dashboard Demo](assets/vigil-dashboard-demo.mp4)
+[▶ Watch the Vigil Dashboard Demo](assets/demo.mp4)
 
 ### Dashboard Overview
 
