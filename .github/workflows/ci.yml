@@ -9,6 +9,11 @@ on:
 jobs:
   server-tests:
     runs-on: ubuntu-latest
+    env:
+      PORT: "5000"
+      MONGO_URI: "mongodb://127.0.0.1:27017/vigil-sla-test"
+      CLIENT_URL: "http://localhost:5173"
+      NODE_ENV: "test"
     defaults:
       run:
         working-directory: server

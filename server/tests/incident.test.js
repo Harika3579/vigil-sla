@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import Incident from "../src/models/Incident.js";
-import app from "../src/app.js";
 import { AppError } from "../src/middlewares/errorHandler.js";
 import {
   ALLOWED_TRANSITIONS,
@@ -12,6 +11,13 @@ import {
   createIncidentSchema,
   updateIncidentStatusSchema,
 } from "../src/validators/incidentValidator.js";
+
+process.env.PORT ??= "5000";
+process.env.MONGO_URI ??= "mongodb://127.0.0.1:27017/vigil-sla-test";
+process.env.CLIENT_URL ??= "http://localhost:5173";
+process.env.NODE_ENV ??= "test";
+
+const { default: app } = await import("../src/app.js");
 
 const originalFindById = Incident.findById;
 
