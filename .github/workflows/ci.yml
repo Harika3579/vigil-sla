@@ -21,6 +21,10 @@ jobs:
           cache-dependency-path: server/package-lock.json
       - run: npm ci
       - run: npm test
+        env:
+          PORT: "3000"
+          MONGO_URI: mongodb://127.0.0.1:27017/vigil-sla
+          CLIENT_URL: http://localhost:5173
 
   client-build:
     runs-on: ubuntu-latest
