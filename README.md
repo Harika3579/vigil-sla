@@ -126,7 +126,7 @@ Timeline entries include relevant information such as the actor, message, timest
 
 Vigil uses a feature-based React frontend and a layered Express backend.
 
-![Vigil Application Architecture](Application Architecture and Dashboard Preview.png)
+![Vigil Application Architecture](Application-Architecture.png)
 ![Dashboard](dashboard.png)
 
 **Architecture overview:**
