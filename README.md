@@ -11,7 +11,21 @@ Vigil combines **state-machine-based incident management, severity-based SLA cal
 </p>
 
 ---
+## Table of Contents
 
+1. [About the Project](#about-the-project)
+2. [Key Features](#key-features)
+3. [Tech Stack](#tech-stack)
+4. [Application Architecture](#application-architecture)
+5. [Dashboard Preview](#dashboard-preview)
+6. [Project Structure](#project-structure)
+7. [Database Design](#database-design)
+8. [API Endpoints](#api-endpoints)
+9. [Installation and Setup](#installation-and-setup)
+10. [Running Tests](#running-tests)
+11. [Code0 Development Workflow](#code0-development-workflow)
+12. [Limitations](#limitations)
+13. [Future Improvements](#future-improvements)
 ## 1. Problem Statement
 
 When engineering teams handle production incidents, tracking their status, response deadlines, and investigation history across different tools can become difficult.
