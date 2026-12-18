@@ -1,31 +1,38 @@
 # Vigil — Incident Response & SLA Management
+
 ![CI](https://github.com/Harika3579/vigil-sla/actions/workflows/ci.yml/badge.svg)
+
 A MERN-stack incident management platform designed to help engineering and operations teams manage incidents, enforce structured response workflows, monitor Service Level Agreements (SLAs), and maintain an incident activity history.
 
-Vigil combines **state-machine-based incident management, severity-based SLA calculation, request validation, and embedded audit timelines** in a centralized dashboard.
+Vigil combines **state-machine-based incident management, severity-based SLA calculation, request validation, and embedded activity timelines** in a centralized dashboard.
 
 <p align="center">
 
-  **React · Node.js · Express.js · MongoDB · Mongoose · Vite · Zod**
+**React · Node.js · Express.js · MongoDB · Mongoose · Vite · Zod**
 
 </p>
 
 ---
+
 ## Table of Contents
 
-1. [About the Project](#about-the-project)
-2. [Key Features](#key-features)
-3. [Tech Stack](#tech-stack)
-4. [Application Architecture](#application-architecture)
-5. [Dashboard Preview](#dashboard-preview)
-6. [Project Structure](#project-structure)
-7. [Database Design](#database-design)
-8. [API Endpoints](#api-endpoints)
-9. [Installation and Setup](#installation-and-setup)
-10. [Running Tests](#running-tests)
-11. [Code0 Development Workflow](#code0-development-workflow)
-12. [Limitations](#limitations)
-13. [Future Improvements](#future-improvements)
+1. [Problem Statement](#1-problem-statement)
+2. [Features](#2-features)
+3. [Technology Stack](#3-technology-stack)
+4. [Application Architecture](#4-application-architecture)
+5. [Project Structure](#5-project-structure)
+6. [Database Design](#6-database-design)
+7. [API Endpoints](#7-api-endpoints)
+8. [Installation and Setup](#8-installation-and-setup)
+9. [Testing](#9-testing)
+10. [AI-Assisted Development Experience — Code0](#10-ai-assisted-development-experience--code0)
+11. [Known Limitations](#11-known-limitations)
+12. [Future Improvements](#12-future-improvements)
+13. [Demo Video and Screenshots](#13-demo-video-and-screenshots)
+14. [Author](#14-author)
+
+---
+
 ## 1. Problem Statement
 
 When engineering teams handle production incidents, tracking their status, response deadlines, and investigation history across different tools can become difficult.
@@ -40,9 +47,12 @@ Common problems include:
 
 Vigil addresses these problems through a centralized incident management application that validates incident workflows, calculates SLA deadlines based on severity, and maintains a timeline of incident activities.
 
+---
+
 ## 2. Features
 
 ### Incident Management
+
 - Create incidents with title, description, service, severity, and assignee.
 - View incidents through a centralized dashboard.
 - Filter incidents by status, severity, and service.
@@ -85,7 +95,7 @@ The backend calculates and stores the `slaDueAt` timestamp when an incident is c
 
 The application evaluates SLA status dynamically against the deadline and displays breach information in the dashboard.
 
-**Important implementation detail:** SLA deadlines are persisted in MongoDB, while breach status is calculated dynamically rather than stored as a separate database field.
+**Implementation detail:** SLA deadlines are persisted in MongoDB, while breach status is calculated dynamically rather than stored as a separate database field.
 
 ### Incident Activity Timeline
 
@@ -140,15 +150,16 @@ Timeline entries include relevant information such as the actor, message, timest
 
 Vigil uses a feature-based React frontend and a layered Express backend.
 
-![Vigil Application Architecture](application_architecture.png)
-![Dashboard](dashboard.png)
+### Architecture Diagram
 
-**Architecture overview:**
+![Vigil Application Architecture](assets/application_architecture.png)
+
+### Architecture Overview
+
 - **Frontend:** React components manage incident creation, filtering, listing, and details.
 - **Backend:** Express routes, controllers, validators, and services separate responsibilities.
 - **Business logic:** The incident service handles SLA calculations and valid status transitions.
 - **Database:** MongoDB stores incident documents with embedded timeline entries.
-
 
 ### Architecture Highlights
 
@@ -157,6 +168,7 @@ Vigil uses a feature-based React frontend and a layered Express backend.
 - **Business Logic:** SLA calculations and state-machine-enforced incident transitions.
 - **Database:** MongoDB documents with embedded incident timelines.
 - **Error Handling:** Centralized validation and error responses.
+
 ### Backend Responsibilities
 
 The backend separates responsibilities into dedicated modules:
@@ -196,6 +208,14 @@ Request validation and error handling are separated from business logic, improvi
 ```text
 vigil-sla/
 │
+├── assets/
+│   ├── application_architecture.png
+│   ├── dashboard.png
+│   ├── create-incident.png
+│   ├── incident-details.png
+│   ├── activity-timeline.png
+│   └── vigil-dashboard-demo.mp4
+│
 ├── client/
 │   └── src/
 │       ├── features/
@@ -228,33 +248,24 @@ vigil-sla/
 │   │   ├── config/
 │   │   │   ├── db.js
 │   │   │   └── env.js
-│   │   │
 │   │   ├── controllers/
 │   │   │   └── incidentController.js
-│   │   │
 │   │   ├── middlewares/
 │   │   │   ├── errorHandler.js
 │   │   │   └── validateRequest.js
-│   │   │
 │   │   ├── models/
 │   │   │   └── Incident.js
-│   │   │
 │   │   ├── routes/
 │   │   │   ├── healthRoutes.js
 │   │   │   └── incidentRoutes.js
-│   │   │
 │   │   ├── services/
 │   │   │   └── incidentService.js
-│   │   │
 │   │   ├── validators/
 │   │   │   └── incidentValidator.js
-│   │   │
-│   │   ├── app.js
-│   │   └── server.js
+│   │   └── app.js
 │   │
 │   ├── tests/
 │   │   └── incident.test.js
-│   │
 │   ├── .env.example
 │   └── package.json
 │
@@ -553,11 +564,45 @@ Potential future enhancements include:
 
 ---
 
-## 13. Development Environment and Demonstration
+## 13. Demo Video and Screenshots
+
+This section provides a visual walkthrough of the Vigil dashboard and its incident management workflows.
+
+### Demo Video
+
+The demo video demonstrates incident creation, severity-based SLA tracking, incident status transitions, activity timelines, and filtering.
+
+[▶ Watch the Vigil Dashboard Demo](assets/vigil-dashboard-demo.mp4)
+
+### Dashboard Overview
+
+The main dashboard provides an overview of incidents, their current statuses, severity levels, SLA conditions, and filtering options.
+
+![Vigil Dashboard Overview](assets/dashboard.png)
+
+### Incident Creation
+
+Users can create incidents by providing a title, description, associated service, severity, and assignee.
+
+![Vigil Create Incident](assets/create-incident.png)
+
+### Incident Details
+
+The incident details panel displays the incident information, severity, status, SLA deadline, and resolution details.
+
+![Vigil Incident Details](assets/incident-details.png)
+
+### Incident Activity Timeline
+
+The activity timeline records incident creation, status transitions, and comments, providing a chronological view of incident activity.
+
+![Vigil Activity Timeline](assets/activity-timeline.png)
+
+### Development Environment
 
 **Development environment:** GitHub Codespaces
 
-**Repository:** https://github.com/Harika3579/vigil-sla
+**Repository:** [Harika3579/vigil-sla](https://github.com/Harika3579/vigil-sla)
 
 **Frontend:** React + Vite
 
@@ -573,8 +618,12 @@ The application was tested using the Codespaces development environment. The dev
 
 B.Tech — Artificial Intelligence and Machine Learning
 
-GitHub: https://github.com/Harika3579
+GitHub: [Harika3579](https://github.com/Harika3579)
 
 ---
 
+<p align="center">
+
 *Vigil — Bringing structure, accountability, and visibility to incident response.*
+
+</p>
