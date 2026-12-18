@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+!.env.exampleserver/.env
+client/.env
+server/.env
