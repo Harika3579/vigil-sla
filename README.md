@@ -572,7 +572,7 @@ This section provides a visual walkthrough of the Vigil dashboard and its incide
 
 The demo video demonstrates incident creation, severity-based SLA tracking, incident status transitions, activity timelines, and filtering.
 
-[▶ Watch the Vigil Dashboard Demo](assets/demo.mp4)
+[▶ Watch the Vigil Dashboard Demo](https://drive.google.com/file/d/12eWKnAWDoi-SZuAPNcBMrQTfMvi49YaE/view?usp=sharing)
 
 ### Dashboard Overview
 
