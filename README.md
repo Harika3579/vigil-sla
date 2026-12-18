@@ -124,43 +124,44 @@ Timeline entries include relevant information such as the actor, message, timest
 
 ## 4. Application Architecture
 
-Vigil follows a modular frontend architecture and a layered backend design.
+Vigil uses a feature-based React frontend and a layered Express backend.
 
 ```mermaid
 flowchart TB
-    U(["👤 User"])
+    U["User"]
 
-    subgraph FRONTEND["Frontend — React + Vite"]
+    subgraph FRONTEND["Frontend - React + Vite"]
         UI["Incident Dashboard"]
-        COMP["Incident Components<br/>Create · Filter · Table · Details"]
+        COMP["Incident Components"]
         HTTP["HTTP Client"]
         UI --> COMP --> HTTP
     end
 
-    subgraph BACKEND["Backend — Node.js + Express"]
+    subgraph BACKEND["Backend - Node.js + Express"]
         API["REST API Routes"]
-        VAL["Request Validation<br/>Zod"]
+        VAL["Request Validation"]
         CTRL["Incident Controllers"]
         SERVICE["Incident Service"]
-        LOGIC["SLA Calculation<br/>State Machine"]
+        LOGIC["SLA Calculation and State Machine"]
         MODEL["Mongoose Model"]
-        ERR["Centralized Error Handling"]
 
         API --> VAL --> CTRL --> SERVICE
         SERVICE --> LOGIC --> MODEL
-        ERR -.-> API
     end
 
-    DB[("MongoDB Atlas<br/>Incident Documents<br/>Embedded Timeline")]
+    DB[("MongoDB Atlas")]
 
     U --> UI
-    HTTP <-->|"HTTP / JSON"| API
+    HTTP -->|"HTTP / JSON"| API
     MODEL <-->|"Database Operations"| DB
-
-    style FRONTEND fill:#e8f1ff,stroke:#3973c6,color:#172b4d
-    style BACKEND fill:#eaf7ef,stroke:#32965b,color:#17472b
-</mermaid>
 ```
+
+**Architecture overview:**
+- **Frontend:** React components manage incident creation, filtering, listing, and details.
+- **Backend:** Express routes, controllers, validators, and services separate responsibilities.
+- **Business logic:** The incident service handles SLA calculations and valid status transitions.
+- **Database:** MongoDB stores incident documents with embedded timeline entries.
+
 
 ### Architecture Highlights
 
