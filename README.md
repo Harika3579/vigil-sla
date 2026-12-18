@@ -126,35 +126,7 @@ Timeline entries include relevant information such as the actor, message, timest
 
 Vigil uses a feature-based React frontend and a layered Express backend.
 
-```mermaid
-flowchart TB
-    U["User"]
-
-    subgraph FRONTEND["Frontend - React + Vite"]
-        UI["Incident Dashboard"]
-        COMP["Incident Components"]
-        HTTP["HTTP Client"]
-        UI --> COMP --> HTTP
-    end
-
-    subgraph BACKEND["Backend - Node.js + Express"]
-        API["REST API Routes"]
-        VAL["Request Validation"]
-        CTRL["Incident Controllers"]
-        SERVICE["Incident Service"]
-        LOGIC["SLA Calculation and State Machine"]
-        MODEL["Mongoose Model"]
-
-        API --> VAL --> CTRL --> SERVICE
-        SERVICE --> LOGIC --> MODEL
-    end
-
-    DB[("MongoDB Atlas")]
-
-    U --> UI
-    HTTP -->|"HTTP / JSON"| API
-    MODEL <-->|"Database Operations"| DB
-```
+![Vigil Application Architecture](vigil-architecture.png)
 
 **Architecture overview:**
 - **Frontend:** React components manage incident creation, filtering, listing, and details.
